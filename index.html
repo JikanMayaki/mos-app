@@ -1,0 +1,1175 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MOS &mdash; Marketing Operating System</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MOS">
+<meta name="theme-color" content="#E8763A">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root {
+  --bg: #FAF9F6;
+  --bg-card: #FFFFFF;
+  --bg-sidebar: #18181B;
+  --bg-hover: #F5F3EF;
+  --bg-input: #F5F3EF;
+  --text: #1A1A1A;
+  --text-2: #6B6B6B;
+  --text-3: #9B9B9B;
+  --text-inv: #FAFAFA;
+  --text-inv-2: #A1A1AA;
+  --accent: #E8763A;
+  --accent-hover: #D4692F;
+  --accent-light: #FFF4ED;
+  --success: #22C55E;
+  --success-dark: #16A34A;
+  --success-light: #F0FDF4;
+  --warning: #EAB308;
+  --warning-light: #FEFCE8;
+  --info: #3B82F6;
+  --info-light: #EFF6FF;
+  --danger: #EF4444;
+  --purple: #8B5CF6;
+  --purple-light: #F5F3FF;
+  --cyan: #06B6D4;
+  --cyan-light: #ECFEFF;
+  --streak: #FF6B35;
+  --xp: #FBBF24;
+  --border: #E8E6E1;
+  --shadow: 0 1px 3px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.07);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.1);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --sidebar-w: 230px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+  font-size: 15px; line-height: 1.6; color: var(--text); background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; border: none; background: none; }
+input { font: inherit; }
+
+.app { min-height: 100vh; }
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  background: var(--bg-sidebar); color: var(--text-inv); padding: 24px 16px;
+  display: flex; flex-direction: column; position: fixed; top: 0; left: 0;
+  width: var(--sidebar-w); height: 100vh; z-index: 100;
+}
+.sidebar-logo { padding: 0 8px 24px; }
+.sidebar-logo h1 {
+  font-size: 22px; font-weight: 800; letter-spacing: -0.03em;
+  background: linear-gradient(135deg, var(--accent), #F59E0B);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.sidebar-logo p { font-size: 11px; color: var(--text-inv-2); letter-spacing: 0.04em; text-transform: uppercase; margin-top: 2px; }
+.nav-list { list-style: none; flex: 1; }
+.nav-item {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+  border-radius: var(--radius-sm); color: var(--text-inv-2);
+  transition: all 0.2s; font-size: 14px; font-weight: 500; margin-bottom: 2px;
+}
+.nav-item:hover { color: var(--text-inv); background: rgba(255,255,255,0.06); }
+.nav-item.active { color: var(--text-inv); background: rgba(255,255,255,0.1); }
+.nav-item svg { width: 20px; height: 20px; flex-shrink: 0; }
+.sidebar-footer {
+  border-top: 1px solid rgba(255,255,255,0.08); padding-top: 16px; margin-top: 16px;
+}
+.sidebar-streak { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-inv-2); margin-bottom: 8px; }
+.sidebar-streak .fire { font-size: 16px; }
+.sidebar-level { font-size: 12px; color: var(--text-inv-2); }
+.sidebar-level strong { color: var(--xp); }
+.sidebar-xp-bar { height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; margin-top: 6px; overflow: hidden; }
+.sidebar-xp-fill { height: 100%; background: var(--xp); border-radius: 2px; transition: width 1s ease; }
+
+/* ===== MAIN ===== */
+.main { margin-left: var(--sidebar-w); padding: 32px 40px; min-height: 100vh; overflow-y: auto; }
+.main-inner { max-width: 960px; }
+.view-enter { animation: fadeIn 0.35s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 24px; box-shadow: var(--shadow); transition: box-shadow 0.2s, transform 0.2s;
+}
+.card:hover { box-shadow: var(--shadow-md); }
+.card-flat { box-shadow: none; }
+.card-flat:hover { box-shadow: none; }
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px;
+  border-radius: var(--radius-sm); font-weight: 600; font-size: 14px;
+  transition: all 0.2s;
+}
+.btn-primary { background: var(--accent); color: white; }
+.btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.btn-ghost { color: var(--text-2); border: 1px solid var(--border); }
+.btn-ghost:hover { border-color: var(--text-3); color: var(--text); }
+.btn-sm { padding: 6px 14px; font-size: 13px; }
+
+/* ===== PROGRESS BAR ===== */
+.progress-track { height: 8px; background: var(--bg-input); border-radius: 4px; overflow: hidden; }
+.progress-track.lg { height: 12px; border-radius: 6px; }
+.progress-fill {
+  height: 100%; border-radius: 4px; transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  background: var(--accent);
+}
+.progress-fill.green { background: var(--success); }
+.progress-fill.blue { background: var(--info); }
+.progress-fill.purple { background: var(--purple); }
+
+/* ===== LABELS ===== */
+.label {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--text-3);
+}
+.badge {
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px;
+  border-radius: 20px; font-size: 12px; font-weight: 600;
+}
+.badge-accent { background: var(--accent-light); color: var(--accent); }
+.badge-success { background: var(--success-light); color: var(--success-dark); }
+.badge-info { background: var(--info-light); color: var(--info); }
+.badge-warning { background: var(--warning-light); color: #92400E; }
+.badge-purple { background: var(--purple-light); color: var(--purple); }
+
+/* ===== HOME VIEW ===== */
+.greeting { margin-bottom: 32px; }
+.greeting h1 { font-size: 32px; font-weight: 700; letter-spacing: -0.03em; color: var(--text); line-height: 1.2; }
+.greeting .day { font-size: 16px; color: var(--text-2); margin-top: 6px; }
+.greeting .badges { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.home-grid .full { grid-column: 1 / -1; }
+
+.missions-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.missions-header h3 { font-size: 15px; font-weight: 600; }
+.missions-header .count { font-size: 13px; color: var(--text-3); }
+.mission-item {
+  display: flex; align-items: flex-start; gap: 12px; padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.mission-item:last-child { border-bottom: none; }
+.mission-check {
+  width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  cursor: pointer; transition: all 0.2s; margin-top: 1px;
+}
+.mission-check:hover { border-color: var(--accent); }
+.mission-check.done { background: var(--success); border-color: var(--success); }
+.mission-check.done svg { display: block; }
+.mission-check svg { display: none; width: 14px; height: 14px; color: white; }
+.mission-text { flex: 1; }
+.mission-text.done { text-decoration: line-through; color: var(--text-3); }
+.mission-xp { font-size: 12px; font-weight: 600; color: var(--xp); white-space: nowrap; }
+
+.focus-book { display: flex; gap: 20px; align-items: center; }
+.focus-cover {
+  width: 80px; height: 110px; border-radius: var(--radius-sm); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; font-weight: 800; color: white; letter-spacing: -0.03em;
+}
+.focus-info { flex: 1; }
+.focus-info h4 { font-size: 16px; font-weight: 600; margin-bottom: 2px; }
+.focus-info .author { font-size: 13px; color: var(--text-2); margin-bottom: 8px; }
+.focus-info .progress-label { font-size: 13px; color: var(--text-2); margin-top: 6px; }
+
+.stat-mini { text-align: center; padding: 16px; }
+.stat-mini .num { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.stat-mini .unit { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+
+.overall-progress { display: flex; align-items: center; gap: 20px; }
+.overall-ring {
+  width: 80px; height: 80px; flex-shrink: 0; position: relative;
+}
+.overall-ring svg { width: 80px; height: 80px; transform: rotate(-90deg); }
+.overall-ring circle { fill: none; stroke-width: 6; }
+.overall-ring .track { stroke: var(--bg-input); }
+.overall-ring .fill { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset 1.5s ease; }
+.overall-ring .pct {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 700;
+}
+.overall-info h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.overall-info p { font-size: 13px; color: var(--text-2); line-height: 1.5; }
+
+/* ===== JOURNEY VIEW ===== */
+.journey-header { margin-bottom: 32px; }
+.journey-header h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; }
+.journey-header p { color: var(--text-2); margin-top: 4px; }
+.phase-card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: 28px; margin-bottom: 16px; position: relative; overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+.phase-card:hover { box-shadow: var(--shadow-md); }
+.phase-card::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+}
+.phase-head { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 20px; }
+.phase-num { font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 4px; }
+.phase-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+.phase-dates { font-size: 13px; color: var(--text-2); margin-top: 2px; }
+.phase-pct { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.books-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.book-card {
+  border: 1px solid var(--border); border-radius: var(--radius); padding: 16px;
+  cursor: pointer; transition: all 0.2s; position: relative;
+}
+.book-card:hover { border-color: var(--accent); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.book-card .cover {
+  height: 6px; border-radius: 3px; margin-bottom: 12px;
+}
+.book-card h5 { font-size: 14px; font-weight: 600; margin-bottom: 2px; line-height: 1.3; }
+.book-card .book-author { font-size: 12px; color: var(--text-3); margin-bottom: 10px; }
+.book-card .book-meta-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-3); margin-top: 8px; }
+.book-status {
+  font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px;
+}
+.phase-output {
+  background: var(--bg-hover); border-radius: var(--radius-sm); padding: 14px 16px;
+  font-size: 13px; color: var(--text-2); line-height: 1.5;
+}
+.phase-output strong { color: var(--text); }
+.phase-connector {
+  display: flex; justify-content: center; padding: 8px 0;
+}
+.phase-connector svg { width: 24px; height: 24px; color: var(--border); }
+
+/* ===== BOOK DETAIL VIEW ===== */
+.book-detail { }
+.book-back {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--text-2);
+  margin-bottom: 20px; cursor: pointer; transition: color 0.2s;
+}
+.book-back:hover { color: var(--accent); }
+.book-back svg { width: 16px; height: 16px; }
+.book-hero-card {
+  border-radius: var(--radius-lg); padding: 32px; color: white; margin-bottom: 24px;
+  position: relative; overflow: hidden;
+}
+.book-hero-card h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; margin-bottom: 4px; }
+.book-hero-card .author { font-size: 15px; opacity: 0.85; }
+.book-hero-card .hero-meta {
+  display: flex; gap: 20px; margin-top: 16px; font-size: 14px; opacity: 0.8;
+}
+.book-hero-card .hero-progress { margin-top: 20px; }
+.book-hero-card .hero-progress .track { background: rgba(255,255,255,0.2); }
+.book-hero-card .hero-progress .fill { background: white; }
+.book-hero-card .hero-pct { font-size: 14px; margin-top: 6px; opacity: 0.9; }
+
+.book-sections { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.book-sections .full { grid-column: 1 / -1; }
+.book-section h3 { font-size: 16px; font-weight: 600; margin-bottom: 12px; }
+.book-section p { font-size: 14px; color: var(--text-2); line-height: 1.6; }
+
+.pages-input-row { display: flex; align-items: center; gap: 12px; }
+.pages-input {
+  width: 80px; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  font-size: 16px; font-weight: 600; text-align: center; background: var(--bg-input);
+  font-variant-numeric: tabular-nums;
+}
+.pages-input:focus { outline: none; border-color: var(--accent); }
+.pages-total { font-size: 15px; color: var(--text-2); }
+
+.exercise-item {
+  display: flex; align-items: flex-start; gap: 10px; padding: 10px 0;
+  border-bottom: 1px solid var(--border); font-size: 14px;
+}
+.exercise-item:last-child { border-bottom: none; }
+.exercise-check {
+  width: 20px; height: 20px; border-radius: 5px; border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  cursor: pointer; transition: all 0.2s; margin-top: 1px;
+}
+.exercise-check.done { background: var(--success); border-color: var(--success); }
+.exercise-check.done svg { display: block; }
+.exercise-check svg { display: none; width: 12px; height: 12px; color: white; }
+
+.book-nav { display: flex; justify-content: space-between; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); }
+
+.ai-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ai-btn {
+  padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 500;
+  border: 1px solid var(--border); color: var(--text-2); transition: all 0.2s;
+}
+.ai-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+
+/* ===== STATS VIEW ===== */
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+.stat-card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 20px; text-align: center;
+}
+.stat-card .num { font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.stat-card .unit { font-size: 13px; color: var(--text-3); margin-top: 4px; }
+.skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.skill-card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 20px;
+}
+.skill-card .skill-icon { font-size: 24px; margin-bottom: 8px; }
+.skill-card h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.skill-card .skill-rank { font-size: 12px; font-weight: 600; margin-bottom: 10px; }
+
+/* ===== PROFILE VIEW ===== */
+.profile-hero {
+  text-align: center; padding: 40px; background: var(--bg-card);
+  border: 1px solid var(--border); border-radius: var(--radius-lg); margin-bottom: 24px;
+}
+.profile-avatar {
+  width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), #F59E0B);
+  display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 700;
+  color: white; margin: 0 auto 16px;
+}
+.profile-hero h2 { font-size: 24px; font-weight: 700; }
+.profile-hero .subtitle { font-size: 14px; color: var(--text-2); margin-top: 4px; }
+.profile-level-bar { max-width: 300px; margin: 16px auto 0; }
+.profile-level-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-3); margin-bottom: 6px; }
+.achievements-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+.achievement {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 16px; text-align: center; transition: all 0.2s;
+}
+.achievement.locked { opacity: 0.4; }
+.achievement .ach-icon { font-size: 28px; margin-bottom: 6px; }
+.achievement .ach-name { font-size: 13px; font-weight: 600; }
+.achievement .ach-desc { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes progressGrow { from { width: 0; } }
+.xp-toast {
+  position: fixed; top: 20px; right: 20px; background: var(--bg-sidebar); color: var(--xp);
+  padding: 12px 20px; border-radius: var(--radius); font-weight: 700; font-size: 15px;
+  z-index: 1000; animation: toastIn 0.3s ease, toastOut 0.3s ease 1.5s forwards;
+  box-shadow: var(--shadow-lg);
+}
+@keyframes toastIn { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes toastOut { from { opacity: 1; } to { opacity: 0; transform: translateY(-12px); } }
+.confetti {
+  position: fixed; width: 8px; height: 8px; border-radius: 2px; z-index: 1001;
+  animation: confettiFall 2.5s ease-out forwards; pointer-events: none;
+}
+@keyframes confettiFall {
+  0% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+  100% { opacity: 0; transform: translateY(100vh) rotate(720deg) scale(0.5); }
+}
+.streak-fire { display: inline-block; animation: fireGlow 1.5s ease-in-out infinite alternate; }
+@keyframes fireGlow { from { filter: brightness(1); } to { filter: brightness(1.3); } }
+
+/* ===== SECTION HEADERS ===== */
+.section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.section-head h2 { font-size: 18px; font-weight: 600; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .home-grid { grid-template-columns: 1fr; }
+  .book-sections { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .skills-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  :root { --sidebar-w: 0px; }
+  .sidebar { display: none; }
+  .main { margin-left: 0; padding: 20px; }
+}
+</style>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main"><div class="main-inner" id="main"></div></main>
+</div>
+
+<script>
+const ICONS = {
+  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+  compass: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+  book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>',
+  chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
+  user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+  arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>',
+  chevDown: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>',
+};
+
+const CURRICULUM = [
+  { phase: 1, title: 'Positioning & Category', subtitle: 'Learn to own a space in the mind',
+    weeks: '1–4', start: '2026-07-06', end: '2026-08-02', color: '#3B82F6', colorLight: '#EFF6FF',
+    output: 'Positioning teardown of one public AI company + positioning document for flagship project.',
+    books: [
+      { id: 'obviously-awesome', title: 'Obviously Awesome', author: 'April Dunford', pages: 200, hours: 5, week: 'W1', desc: 'A step-by-step positioning framework. Teaches you to articulate who your product is for, what category you compete in, and why you win.' },
+      { id: 'positioning', title: 'Positioning: The Battle for Your Mind', author: 'Al Ries & Jack Trout', pages: 215, hours: 5, week: 'W2', desc: 'The original positioning book. Defines how brands occupy a space in the prospect’s mind and why being first matters more than being best.' },
+      { id: 'crossing-the-chasm', title: 'Crossing the Chasm', author: 'Geoffrey Moore', pages: 280, hours: 8, week: 'W3–4', desc: 'How technology products fail between early adopters and mainstream markets. The playbook for crossing that gap with focused beachhead strategy.' },
+    ]},
+  { phase: 2, title: 'Customer Research & JTBD', subtitle: 'Understand what people actually want',
+    weeks: '5–8', start: '2026-08-03', end: '2026-08-30', color: '#10B981', colorLight: '#ECFDF5',
+    output: 'JTBD interview guide + 5 completed interviews + one-page synthesis of forces and jobs.',
+    books: [
+      { id: 'the-mom-test', title: 'The Mom Test', author: 'Rob Fitzpatrick', pages: 130, hours: 3, week: 'W5', desc: 'How to talk to customers without getting lied to. The art of asking questions that give you useful data, not just validation.' },
+      { id: 'competing-against-luck', title: 'Competing Against Luck', author: 'Clayton Christensen', pages: 270, hours: 7, week: 'W5–7', desc: 'Clayton Christensen’s Jobs to Be Done theory. People don’t buy products—they hire them to make progress in specific circumstances.' },
+      { id: 'demand-side-sales-101', title: 'Demand-Side Sales 101', author: 'Bob Moesta', pages: 180, hours: 4, week: 'W7–8', desc: 'Bob Moesta’s practical framework for understanding why people switch from one solution to another. The forces diagram that reveals buying decisions.' },
+    ]},
+  { phase: 3, title: 'Psychology of Decision-Making', subtitle: 'Why people say yes',
+    weeks: '9–13', start: '2026-08-31', end: '2026-10-04', color: '#8B5CF6', colorLight: '#F5F3FF',
+    output: '20-entry swipe file: principle → real marketing move → where you could use it. Best 5 published.',
+    books: [
+      { id: 'influence', title: 'Influence', author: 'Robert Cialdini', pages: 320, hours: 9, week: 'W9–10', desc: 'The six principles of persuasion: reciprocity, commitment, social proof, authority, liking, scarcity. The scientific foundation for every marketing tactic.' },
+      { id: 'thinking-fast-and-slow', title: 'Thinking, Fast and Slow', author: 'Daniel Kahneman', pages: 300, hours: 9, week: 'W11–12', desc: 'System 1 and System 2 thinking. Why people make irrational decisions and how cognitive biases shape every marketing interaction.' },
+      { id: 'alchemy', title: 'Alchemy', author: 'Rory Sutherland', pages: 370, hours: 8, week: 'W13', desc: 'Why logic is the enemy of magic. Rory Sutherland’s case for irrational creativity in marketing—the ideas that work precisely because they shouldn’t.' },
+    ]},
+  { phase: 4, title: 'Messaging & Copywriting', subtitle: 'Write words that move people',
+    weeks: '14–18', start: '2026-10-05', end: '2026-11-08', color: '#F59E0B', colorLight: '#FFFBEB',
+    output: 'Full messaging hierarchy for flagship + landing page rewritten and shipped. Before/after published as teardown.',
+    books: [
+      { id: 'breakthrough-advertising', title: 'Breakthrough Advertising', author: 'Eugene Schwartz', pages: 250, hours: 10, week: 'W14–15', desc: 'Eugene Schwartz’s masterwork on market sophistication and awareness levels. The framework for writing copy that meets prospects where they are.' },
+      { id: 'adweek-copywriting-handbook', title: 'The Adweek Copywriting Handbook', author: 'Joseph Sugarman', pages: 360, hours: 8, week: 'W16–17', desc: 'The mechanics of writing copy that sells. Sugarman’s systematic approach to creating compelling ads, from headlines to close.' },
+      { id: 'made-to-stick', title: 'Made to Stick', author: 'Chip & Dan Heath', pages: 290, hours: 7, week: 'W18', desc: 'Why some ideas survive and others die. The SUCCESs framework: Simple, Unexpected, Concrete, Credible, Emotional, Stories.' },
+    ]},
+  { phase: 5, title: 'Pricing & Strategy', subtitle: 'Positioning quantified',
+    weeks: '19–22', start: '2026-11-09', end: '2026-12-06', color: '#EF4444', colorLight: '#FEF2F2',
+    output: 'Pricing & packaging teardown of two AI SaaS products (one PLG, one enterprise). Published.',
+    books: [
+      { id: 'monetizing-innovation', title: 'Monetizing Innovation', author: 'Madhavan Ramanujam & Georg Tacke', pages: 250, hours: 6, week: 'W19–20', desc: 'How to design pricing before you design the product. The research-backed approach to willingness-to-pay that prevents feature bloat.' },
+      { id: '7-powers', title: '7 Powers', author: 'Hamilton Helmer', pages: 230, hours: 8, week: 'W21–22', desc: 'Hamilton Helmer’s strategy framework for building durable competitive advantage. The seven forces that create long-term business value.' },
+    ]},
+  { phase: 6, title: 'Distribution & Growth', subtitle: 'Get it in front of people',
+    weeks: '23–28', start: '2026-12-07', end: '2027-01-17', color: '#06B6D4', colorLight: '#ECFEFF',
+    output: '90-day distribution plan: Bullseye-style channel ranking with 3 channel bets and review dates.',
+    books: [
+      { id: 'traction', title: 'Traction', author: 'Gabriel Weinberg & Justin Mares', pages: 240, hours: 6, week: 'W23–24', desc: 'The Bullseye Framework for finding your best distribution channel. 19 channels, tested systematically, with real startup case studies.' },
+      { id: 'the-cold-start-problem', title: 'The Cold Start Problem', author: 'Andrew Chen', pages: 370, hours: 9, week: 'W25–26', desc: 'Andrew Chen on how network effects start from zero. The atomic network, the hard side, and the mechanics of viral growth.' },
+      { id: 'the-business-of-belonging', title: 'The Business of Belonging', author: 'David Spinks', pages: 220, hours: 6, week: 'W27–28', desc: 'David Spinks on building communities that create real business value. Strategy, measurement, and the community flywheel.' },
+    ]},
+];
+
+const ALL_BOOKS = CURRICULUM.flatMap(p => p.books.map(b => ({ ...b, phase: p.phase, phaseColor: p.color, phaseColorLight: p.colorLight, phaseTitle: p.title })));
+const TOTAL_PAGES = ALL_BOOKS.reduce((s, b) => s + b.pages, 0);
+
+const LEVELS = [
+  { level: 1, title: 'Beginner', xp: 0 },
+  { level: 2, title: 'Student', xp: 500 },
+  { level: 3, title: 'Apprentice', xp: 1500 },
+  { level: 4, title: 'Practitioner', xp: 3500 },
+  { level: 5, title: 'Skilled', xp: 6000 },
+  { level: 6, title: 'Advanced', xp: 10000 },
+  { level: 7, title: 'Expert', xp: 15000 },
+  { level: 8, title: 'Master', xp: 22000 },
+  { level: 9, title: 'Authority', xp: 30000 },
+  { level: 10, title: 'World-Class', xp: 40000 },
+];
+
+const SKILLS = [
+  { id: 'positioning', name: 'Positioning', icon: '\u{1F3AF}', phase: 1 },
+  { id: 'research', name: 'Customer Research', icon: '\u{1F50D}', phase: 2 },
+  { id: 'psychology', name: 'Psychology', icon: '\u{1F9E0}', phase: 3 },
+  { id: 'copywriting', name: 'Copywriting', icon: '✍️', phase: 4 },
+  { id: 'strategy', name: 'Strategy', icon: '♟️', phase: 5 },
+  { id: 'distribution', name: 'Distribution', icon: '\u{1F4E1}', phase: 6 },
+];
+
+const ACHIEVEMENTS = [
+  { id: 'first-login', name: 'First Step', desc: 'Opened MOS for the first time', icon: '\u{1F31F}' },
+  { id: 'streak-3', name: 'Consistent', desc: '3-day streak', icon: '\u{1F525}' },
+  { id: 'streak-7', name: 'On Fire', desc: '7-day streak', icon: '\u{1F525}' },
+  { id: 'streak-30', name: 'Unstoppable', desc: '30-day streak', icon: '⚡' },
+  { id: 'first-book', name: 'First Book', desc: 'Completed your first book', icon: '\u{1F4D6}' },
+  { id: 'phase-1', name: 'Positioning Pro', desc: 'Completed Phase 1', icon: '\u{1F3AF}' },
+  { id: 'phase-2', name: 'Research Maven', desc: 'Completed Phase 2', icon: '\u{1F50D}' },
+  { id: 'phase-3', name: 'Mind Reader', desc: 'Completed Phase 3', icon: '\u{1F9E0}' },
+  { id: 'phase-4', name: 'Wordsmith', desc: 'Completed Phase 4', icon: '✍️' },
+  { id: 'phase-5', name: 'Strategist', desc: 'Completed Phase 5', icon: '♟️' },
+  { id: 'phase-6', name: 'Growth Engine', desc: 'Completed Phase 6', icon: '\u{1F680}' },
+  { id: 'xp-1000', name: 'Rising Star', desc: 'Earned 1,000 XP', icon: '⭐' },
+  { id: 'xp-5000', name: 'Momentum', desc: 'Earned 5,000 XP', icon: '\u{1F4AB}' },
+  { id: 'xp-10000', name: 'Dedicated', desc: 'Earned 10,000 XP', icon: '\u{1F48E}' },
+  { id: 'all-missions', name: 'Perfect Day', desc: 'Completed all daily missions', icon: '✅' },
+];
+
+const MISSION_TEMPLATES = [
+  { text: 'Read 20 pages of {book}', xp: 50, type: 'reading' },
+  { text: 'Publish one LinkedIn post', xp: 75, type: 'content' },
+  { text: 'Review yesterday’s notes (spaced repetition)', xp: 25, type: 'review' },
+  { text: 'Complete one case study exercise', xp: 100, type: 'practice' },
+  { text: 'Reach out to 3 people in your network', xp: 50, type: 'networking' },
+  { text: 'Write an X thread on a key takeaway', xp: 75, type: 'content' },
+  { text: 'Log deep-work hours for today', xp: 25, type: 'maintenance' },
+  { text: 'Draft one newsletter paragraph', xp: 50, type: 'content' },
+  { text: 'Apply one framework from {book} to a real company', xp: 100, type: 'practice' },
+  { text: 'Update your weekly scorecard', xp: 25, type: 'maintenance' },
+];
+
+/* ===== STATE ===== */
+const DEFAULT_STATE = {
+  streak: { current: 0, longest: 0, lastDate: null },
+  xp: 0,
+  books: {},
+  missions: {},
+  achievements: ['first-login'],
+  weeklyStats: { deepWorkMins: 0, posts: 0, applications: 0 },
+};
+
+let state;
+function loadState() {
+  try { const s = localStorage.getItem('mos-v2-state'); state = s ? { ...DEFAULT_STATE, ...JSON.parse(s) } : { ...DEFAULT_STATE }; }
+  catch { state = { ...DEFAULT_STATE }; }
+}
+function saveState() { localStorage.setItem('mos-v2-state', JSON.stringify(state)); }
+
+function today() { return new Date().toISOString().slice(0, 10); }
+function daysBetween(a, b) { return Math.floor((new Date(b) - new Date(a)) / 86400000); }
+
+function updateStreak() {
+  const t = today();
+  if (state.streak.lastDate === t) return;
+  const yesterday = new Date(); yesterday.setDate(yesterday.getDate() - 1);
+  const yStr = yesterday.toISOString().slice(0, 10);
+  if (state.streak.lastDate === yStr) {
+    state.streak.current++;
+  } else if (state.streak.lastDate !== t) {
+    state.streak.current = 1;
+  }
+  state.streak.lastDate = t;
+  if (state.streak.current > state.streak.longest) state.streak.longest = state.streak.current;
+  checkAchievement('streak-3', state.streak.current >= 3);
+  checkAchievement('streak-7', state.streak.current >= 7);
+  checkAchievement('streak-30', state.streak.current >= 30);
+  saveState();
+}
+
+function addXP(amount, label) {
+  state.xp += amount;
+  checkAchievement('xp-1000', state.xp >= 1000);
+  checkAchievement('xp-5000', state.xp >= 5000);
+  checkAchievement('xp-10000', state.xp >= 10000);
+  saveState();
+  showXPToast(amount, label);
+}
+
+function checkAchievement(id, condition) {
+  if (condition && !state.achievements.includes(id)) {
+    state.achievements.push(id);
+    saveState();
+  }
+}
+
+function getLevel() {
+  let lvl = LEVELS[0];
+  for (const l of LEVELS) { if (state.xp >= l.xp) lvl = l; else break; }
+  return lvl;
+}
+function getNextLevel() {
+  const cur = getLevel();
+  return LEVELS.find(l => l.xp > state.xp) || cur;
+}
+function getLevelProgress() {
+  const cur = getLevel(), next = getNextLevel();
+  if (cur === next) return 100;
+  return Math.min(100, ((state.xp - cur.xp) / (next.xp - cur.xp)) * 100);
+}
+
+function getDayCount() { return Math.max(1, daysBetween('2026-07-02', today()) + 1); }
+
+function getGreeting() {
+  const h = new Date().getHours();
+  if (h >= 5 && h < 12) return 'Good morning';
+  if (h < 17) return 'Good afternoon';
+  if (h < 21) return 'Good evening';
+  return 'Late night';
+}
+
+function getBookProgress(id) { return state.books[id] || { pagesRead: 0, completed: false, exercises: {} }; }
+function setBookProgress(id, data) { state.books[id] = { ...getBookProgress(id), ...data }; saveState(); }
+
+function getCurrentBook() {
+  for (const b of ALL_BOOKS) {
+    const p = getBookProgress(b.id);
+    if (!p.completed) return b;
+  }
+  return ALL_BOOKS[ALL_BOOKS.length - 1];
+}
+
+function getOverallProgress() {
+  let read = 0;
+  ALL_BOOKS.forEach(b => { read += Math.min(b.pages, getBookProgress(b.id).pagesRead || 0); });
+  return Math.round((read / TOTAL_PAGES) * 100);
+}
+
+function getPhaseProgress(phaseNum) {
+  const phase = CURRICULUM.find(p => p.phase === phaseNum);
+  if (!phase) return 0;
+  let total = 0, read = 0;
+  phase.books.forEach(b => { total += b.pages; read += Math.min(b.pages, getBookProgress(b.id).pagesRead || 0); });
+  return total ? Math.round((read / total) * 100) : 0;
+}
+
+function getEstCompletion() {
+  const pct = getOverallProgress();
+  if (pct < 1) return 'January 17, 2027';
+  const dayNum = getDayCount();
+  const pctPerDay = pct / dayNum;
+  const daysLeft = Math.ceil((100 - pct) / pctPerDay);
+  const d = new Date(); d.setDate(d.getDate() + daysLeft);
+  return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+}
+
+function getDailyMissions() {
+  const t = today();
+  if (state.missions[t]) return state.missions[t];
+  const book = getCurrentBook();
+  const dayIndex = getDayCount();
+  const seed = dayIndex;
+  const picks = [0];
+  const contentIdx = (seed % 2 === 0) ? 1 : 5;
+  picks.push(contentIdx);
+  picks.push(2);
+  const practiceIdx = (seed % 2 === 0) ? 3 : 8;
+  picks.push(practiceIdx);
+  const missions = picks.map((idx, i) => {
+    const t = MISSION_TEMPLATES[idx];
+    return { text: t.text.replace('{book}', book.title), xp: t.xp, done: false, id: i };
+  });
+  state.missions[t] = missions;
+  saveState();
+  return missions;
+}
+
+function toggleMission(idx) {
+  const missions = getDailyMissions();
+  const m = missions[idx];
+  if (!m || m.done) return;
+  m.done = true;
+  addXP(m.xp, '+' + m.xp + ' XP');
+  const allDone = missions.every(m => m.done);
+  if (allDone) {
+    addXP(100, 'All missions complete! +100 XP');
+    checkAchievement('all-missions', true);
+    setTimeout(showConfetti, 300);
+  }
+  saveState();
+  render();
+}
+
+/* ===== EFFECTS ===== */
+function showXPToast(amount, label) {
+  const el = document.createElement('div');
+  el.className = 'xp-toast';
+  el.textContent = label || ('+' + amount + ' XP');
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 2000);
+}
+
+function showConfetti() {
+  const colors = ['#E8763A', '#3B82F6', '#10B981', '#F59E0B', '#8B5CF6', '#EF4444', '#06B6D4'];
+  for (let i = 0; i < 60; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti';
+    el.style.left = (Math.random() * 100) + 'vw';
+    el.style.top = '-10px';
+    el.style.background = colors[i % colors.length];
+    el.style.animationDelay = (Math.random() * 0.8) + 's';
+    el.style.width = (6 + Math.random() * 6) + 'px';
+    el.style.height = (6 + Math.random() * 6) + 'px';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 3500);
+  }
+}
+
+/* ===== ROUTER ===== */
+let currentView = 'home';
+let viewParams = {};
+
+function navigate(view, params) {
+  currentView = view;
+  viewParams = params || {};
+  window.location.hash = view + (params && params.id ? '/' + params.id : '');
+  render();
+}
+
+function parseHash() {
+  const h = (window.location.hash || '#home').slice(1);
+  const parts = h.split('/');
+  currentView = parts[0] || 'home';
+  viewParams = parts[1] ? { id: parts[1] } : {};
+}
+
+/* ===== SIDEBAR ===== */
+function renderSidebar() {
+  const lvl = getLevel(), next = getNextLevel(), pct = getLevelProgress();
+  document.getElementById('sidebar').innerHTML = `
+    <div class="sidebar-logo">
+      <h1>MOS</h1>
+      <p>Marketing Operating System</p>
+    </div>
+    <ul class="nav-list">
+      <li><a class="nav-item ${currentView === 'home' ? 'active' : ''}" onclick="navigate('home')">${ICONS.home} Home</a></li>
+      <li><a class="nav-item ${currentView === 'journey' ? 'active' : ''}" onclick="navigate('journey')">${ICONS.compass} Journey</a></li>
+      <li><a class="nav-item ${currentView === 'book' ? 'active' : ''}" onclick="navigate('book', {id: getCurrentBook().id})">${ICONS.book} Current Book</a></li>
+      <li><a class="nav-item ${currentView === 'stats' ? 'active' : ''}" onclick="navigate('stats')">${ICONS.chart} Stats</a></li>
+      <li><a class="nav-item ${currentView === 'profile' ? 'active' : ''}" onclick="navigate('profile')">${ICONS.user} Profile</a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <div class="sidebar-streak"><span class="fire streak-fire">\u{1F525}</span> ${state.streak.current}-day streak</div>
+      <div class="sidebar-level">Level ${lvl.level} &middot; <strong>${state.xp.toLocaleString()} XP</strong></div>
+      <div class="sidebar-xp-bar"><div class="sidebar-xp-fill" style="width:${pct}%"></div></div>
+    </div>
+  `;
+}
+
+/* ===== PROGRESS RING ===== */
+function progressRing(pct, size, strokeWidth) {
+  const r = (size - strokeWidth) / 2;
+  const circ = 2 * Math.PI * r;
+  const offset = circ - (pct / 100) * circ;
+  return `<div class="overall-ring" style="width:${size}px;height:${size}px">
+    <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+      <circle class="track" cx="${size/2}" cy="${size/2}" r="${r}" stroke-width="${strokeWidth}"/>
+      <circle class="fill" cx="${size/2}" cy="${size/2}" r="${r}" stroke-width="${strokeWidth}"
+        stroke-dasharray="${circ}" stroke-dashoffset="${offset}"/>
+    </svg>
+    <div class="pct">${pct}%</div>
+  </div>`;
+}
+
+/* ===== VIEWS ===== */
+function renderHome() {
+  const dayCount = getDayCount();
+  const greeting = getGreeting();
+  const missions = getDailyMissions();
+  const doneCount = missions.filter(m => m.done).length;
+  const book = getCurrentBook();
+  const bp = getBookProgress(book.id);
+  const bookPct = book.pages ? Math.round((bp.pagesRead / book.pages) * 100) : 0;
+  const overall = getOverallProgress();
+  const lvl = getLevel();
+  const phase = CURRICULUM.find(p => p.books.some(b => b.id === book.id));
+  const currentWeek = Math.max(1, Math.ceil(daysBetween('2026-07-06', today()) / 7));
+
+  return `<div class="view-enter">
+    <div class="greeting">
+      <h1>${greeting}, Muhammad.</h1>
+      <div class="day">Day ${dayCount} of your marketing journey.</div>
+      <div class="badges">
+        <span class="badge badge-accent"><span class="streak-fire">\u{1F525}</span> ${state.streak.current} day streak</span>
+        <span class="badge badge-info">Level ${lvl.level} &middot; ${lvl.title}</span>
+        <span class="badge badge-warning">${state.xp.toLocaleString()} XP</span>
+      </div>
+    </div>
+
+    <div class="home-grid">
+      <div class="card full">
+        <div class="missions-header">
+          <h3>Today's Missions</h3>
+          <span class="count">${doneCount}/${missions.length} complete</span>
+        </div>
+        ${missions.map((m, i) => `
+          <div class="mission-item">
+            <div class="mission-check ${m.done ? 'done' : ''}" onclick="toggleMission(${i})">
+              ${ICONS.check}
+            </div>
+            <span class="mission-text ${m.done ? 'done' : ''}">${m.text}</span>
+            <span class="mission-xp">${m.done ? '✅' : '+' + m.xp + ' XP'}</span>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="card">
+        <div class="label" style="margin-bottom:16px">Current Focus</div>
+        <div class="focus-book">
+          <div class="focus-cover" style="background:linear-gradient(135deg, ${book.phaseColor}, ${book.phaseColor}dd)">${book.title.charAt(0)}</div>
+          <div class="focus-info">
+            <h4>${book.title}</h4>
+            <div class="author">${book.author}</div>
+            <div class="progress-track"><div class="progress-fill" style="width:${bookPct}%;background:${book.phaseColor}"></div></div>
+            <div class="progress-label">${bp.pagesRead || 0} / ${book.pages} pages &middot; ${bookPct}%</div>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-sm" style="margin-top:16px;width:100%" onclick="navigate('book',{id:'${book.id}'})">Continue Reading</button>
+      </div>
+
+      <div class="card">
+        <div class="label" style="margin-bottom:16px">Marketing MBA</div>
+        <div class="overall-progress">
+          ${progressRing(overall, 80, 6)}
+          <div class="overall-info">
+            <h4>${overall}% complete</h4>
+            <p>Est. completion: ${getEstCompletion()}</p>
+            <p style="margin-top:4px">${phase ? 'Phase ' + phase.phase + ': ' + phase.title : ''}</p>
+            <p>Week ${Math.min(28, currentWeek)} of 28</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card full" style="padding:0">
+        <div style="display:grid;grid-template-columns:repeat(4,1fr)">
+          <div class="stat-mini">
+            <div class="num" style="color:var(--info)">${state.weeklyStats.deepWorkMins ? Math.round(state.weeklyStats.deepWorkMins / 60) : 0}h</div>
+            <div class="unit">Deep Work This Week</div>
+          </div>
+          <div class="stat-mini">
+            <div class="num" style="color:var(--success)">${state.weeklyStats.posts || 0}</div>
+            <div class="unit">Posts Published</div>
+          </div>
+          <div class="stat-mini">
+            <div class="num" style="color:var(--purple)">${ALL_BOOKS.filter(b => getBookProgress(b.id).completed).length}</div>
+            <div class="unit">Books Finished</div>
+          </div>
+          <div class="stat-mini">
+            <div class="num" style="color:var(--accent)">${state.weeklyStats.applications || 0}</div>
+            <div class="unit">Applications Sent</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderJourney() {
+  const overall = getOverallProgress();
+  return `<div class="view-enter">
+    <div class="journey-header">
+      <h1>Your Learning Journey</h1>
+      <p>17 books. 6 phases. 28 weeks. ${overall}% complete.</p>
+    </div>
+    ${CURRICULUM.map((phase, i) => {
+      const pPct = getPhaseProgress(phase.phase);
+      const booksComplete = phase.books.filter(b => getBookProgress(b.id).completed).length;
+      return `
+        <div class="phase-card" style="">
+          <div style="position:absolute;left:0;top:0;bottom:0;width:4px;background:${phase.color}"></div>
+          <div class="phase-head">
+            <div>
+              <div class="phase-num" style="color:${phase.color}">Phase ${phase.phase} &mdash; Weeks ${phase.weeks}</div>
+              <div class="phase-title">${phase.title}</div>
+              <div class="phase-dates">${phase.subtitle} &middot; ${formatDateRange(phase.start, phase.end)}</div>
+            </div>
+            <div class="phase-pct" style="color:${phase.color}">${pPct}%</div>
+          </div>
+          <div class="books-row">
+            ${phase.books.map(b => {
+              const bp = getBookProgress(b.id);
+              const bPct = b.pages ? Math.round(((bp.pagesRead || 0) / b.pages) * 100) : 0;
+              const statusClass = bp.completed ? 'badge-success' : (bp.pagesRead > 0 ? 'badge-accent' : 'badge-info');
+              const statusText = bp.completed ? 'Complete' : (bp.pagesRead > 0 ? 'Reading' : 'Not started');
+              return `<div class="book-card" onclick="navigate('book',{id:'${b.id}'})">
+                <div class="cover" style="background:linear-gradient(90deg,${phase.color},${phase.color}88)"></div>
+                <h5>${b.title}</h5>
+                <div class="book-author">${b.author}</div>
+                <div class="progress-track" style="height:4px"><div class="progress-fill" style="width:${bPct}%;background:${phase.color}"></div></div>
+                <div class="book-meta-row">
+                  <span>${b.week} &middot; ~${b.hours}h</span>
+                  <span class="book-status badge ${statusClass}">${statusText}</span>
+                </div>
+              </div>`;
+            }).join('')}
+          </div>
+          <div class="phase-output"><strong>Phase output:</strong> ${phase.output}</div>
+        </div>
+        ${i < CURRICULUM.length - 1 ? '<div class="phase-connector">' + ICONS.chevDown + '</div>' : ''}
+      `;
+    }).join('')}
+  </div>`;
+}
+
+function renderBook() {
+  const id = viewParams.id;
+  const book = ALL_BOOKS.find(b => b.id === id);
+  if (!book) return '<p>Book not found.</p>';
+  const bp = getBookProgress(id);
+  const pct = book.pages ? Math.round(((bp.pagesRead || 0) / book.pages) * 100) : 0;
+  const phase = CURRICULUM.find(p => p.phase === book.phase);
+  const bookIndex = ALL_BOOKS.findIndex(b => b.id === id);
+  const prev = bookIndex > 0 ? ALL_BOOKS[bookIndex - 1] : null;
+  const next = bookIndex < ALL_BOOKS.length - 1 ? ALL_BOOKS[bookIndex + 1] : null;
+  const exercises = [
+    { id: 'notes', text: 'Complete deep reading notes' },
+    { id: 'summary', text: 'Write one-page summary for spaced repetition' },
+    { id: 'linkedin', text: 'Publish a LinkedIn post on key takeaway' },
+    { id: 'framework', text: 'Apply one framework to a real company' },
+  ];
+
+  return `<div class="book-detail view-enter">
+    <a class="book-back" onclick="navigate('journey')">${ICONS.arrow} Back to Journey</a>
+    <div class="book-hero-card" style="background:linear-gradient(135deg, ${book.phaseColor}, #1a1a2e)">
+      <div style="position:relative;z-index:1">
+        <h1>${book.title}</h1>
+        <div class="author">${book.author}</div>
+        <div class="hero-meta">
+          <span>Phase ${book.phase} &middot; ${book.week}</span>
+          <span>~${book.hours} hours</span>
+          <span>${book.pages} pages</span>
+        </div>
+        <div class="hero-progress">
+          <div class="progress-track track" style="background:rgba(255,255,255,0.2)"><div class="progress-fill fill" style="width:${pct}%;background:white"></div></div>
+          <div class="hero-pct">${bp.pagesRead || 0} of ${book.pages} pages read &middot; ${pct}%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="book-sections">
+      <div class="card full">
+        <h3>About This Book</h3>
+        <p style="margin-top:8px">${book.desc}</p>
+      </div>
+
+      <div class="card">
+        <h3>Reading Progress</h3>
+        <div class="pages-input-row" style="margin-top:12px">
+          <input type="number" class="pages-input" id="pagesInput" value="${bp.pagesRead || 0}" min="0" max="${book.pages}">
+          <span class="pages-total">/ ${book.pages} pages</span>
+        </div>
+        <button class="btn btn-primary btn-sm" style="margin-top:12px" onclick="updatePages('${id}', ${book.pages})">Update Progress</button>
+        ${pct >= 100 && !bp.completed ? `<button class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="markBookComplete('${id}')">Mark as Complete</button>` : ''}
+        ${bp.completed ? '<div style="margin-top:12px"><span class="badge badge-success">Completed</span></div>' : ''}
+      </div>
+
+      <div class="card">
+        <h3>After Reading</h3>
+        ${exercises.map(ex => {
+          const done = bp.exercises && bp.exercises[ex.id];
+          return `<div class="exercise-item">
+            <div class="exercise-check ${done ? 'done' : ''}" onclick="toggleExercise('${id}','${ex.id}')">
+              ${ICONS.check}
+            </div>
+            <span style="${done ? 'text-decoration:line-through;color:var(--text-3)' : ''}">${ex.text}</span>
+          </div>`;
+        }).join('')}
+      </div>
+
+      <div class="card full">
+        <h3>AI Actions <span class="badge badge-purple" style="margin-left:8px;font-size:10px">Coming in v2</span></h3>
+        <div class="ai-actions" style="margin-top:12px">
+          <button class="ai-btn" disabled>Quiz Me</button>
+          <button class="ai-btn" disabled>Flashcards</button>
+          <button class="ai-btn" disabled>Explain Like I'm 15</button>
+          <button class="ai-btn" disabled>Give Marketing Example</button>
+          <button class="ai-btn" disabled>Debate Me</button>
+          <button class="ai-btn" disabled>Turn into LinkedIn Post</button>
+          <button class="ai-btn" disabled>Generate Mind Map</button>
+          <button class="ai-btn" disabled>Challenge Me</button>
+        </div>
+      </div>
+
+      ${phase ? `<div class="card full card-flat" style="background:${phase.colorLight};border-color:${phase.color}22">
+        <h3 style="color:${phase.color}">Phase ${phase.phase} Deliverable</h3>
+        <p style="margin-top:8px">${phase.output}</p>
+      </div>` : ''}
+    </div>
+
+    <div class="book-nav">
+      ${prev ? `<button class="btn btn-ghost" onclick="navigate('book',{id:'${prev.id}'})">← ${prev.title}</button>` : '<div></div>'}
+      ${next ? `<button class="btn btn-ghost" onclick="navigate('book',{id:'${next.id}'})">${next.title} →</button>` : '<div></div>'}
+    </div>
+  </div>`;
+}
+
+function renderStats() {
+  const overall = getOverallProgress();
+  const booksFinished = ALL_BOOKS.filter(b => getBookProgress(b.id).completed).length;
+  const totalPagesRead = ALL_BOOKS.reduce((s, b) => s + (getBookProgress(b.id).pagesRead || 0), 0);
+  const phasesComplete = CURRICULUM.filter(p => getPhaseProgress(p.phase) >= 100).length;
+
+  return `<div class="view-enter">
+    <div class="section-head"><h2>Your Stats</h2></div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="num" style="color:var(--accent)">${getDayCount()}</div>
+        <div class="unit">Days Active</div>
+      </div>
+      <div class="stat-card">
+        <div class="num" style="color:var(--streak)">${state.streak.longest}</div>
+        <div class="unit">Longest Streak</div>
+      </div>
+      <div class="stat-card">
+        <div class="num" style="color:var(--info)">${totalPagesRead.toLocaleString()}</div>
+        <div class="unit">Pages Read</div>
+      </div>
+      <div class="stat-card">
+        <div class="num" style="color:var(--success)">${booksFinished}/17</div>
+        <div class="unit">Books Finished</div>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top:8px"><h2>Marketing Skills</h2></div>
+    <div class="skills-grid" style="margin-bottom:24px">
+      ${SKILLS.map(skill => {
+        const pPct = getPhaseProgress(skill.phase);
+        const phase = CURRICULUM.find(p => p.phase === skill.phase);
+        const bDone = phase.books.filter(b => getBookProgress(b.id).completed).length;
+        const rankLabels = ['Novice', 'Beginner', 'Intermediate', 'Advanced', 'Expert'];
+        const rankIdx = Math.min(rankLabels.length - 1, bDone);
+        const rankColor = pPct >= 100 ? 'var(--success)' : pPct > 0 ? phase.color : 'var(--text-3)';
+        return `<div class="skill-card">
+          <div class="skill-icon">${skill.icon}</div>
+          <h4>${skill.name}</h4>
+          <div class="skill-rank" style="color:${rankColor}">${rankLabels[rankIdx]}</div>
+          <div class="progress-track" style="height:6px"><div class="progress-fill" style="width:${pPct}%;background:${phase.color}"></div></div>
+          <div style="font-size:12px;color:var(--text-3);margin-top:6px">${bDone}/${phase.books.length} books &middot; ${pPct}%</div>
+        </div>`;
+      }).join('')}
+    </div>
+
+    <div class="section-head"><h2>Weekly Tracker</h2></div>
+    <div class="card">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+        <div>
+          <div class="label">Deep Work Hours</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
+            <input type="number" class="pages-input" id="dwInput" value="${state.weeklyStats.deepWorkMins ? Math.round(state.weeklyStats.deepWorkMins / 60) : 0}" min="0" style="width:60px">
+            <span style="font-size:13px;color:var(--text-2)">/ 24h target</span>
+          </div>
+        </div>
+        <div>
+          <div class="label">Posts Published</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
+            <input type="number" class="pages-input" id="postsInput" value="${state.weeklyStats.posts || 0}" min="0" style="width:60px">
+            <span style="font-size:13px;color:var(--text-2)">this week</span>
+          </div>
+        </div>
+        <div>
+          <div class="label">Applications Sent</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
+            <input type="number" class="pages-input" id="appsInput" value="${state.weeklyStats.applications || 0}" min="0" style="width:60px">
+            <span style="font-size:13px;color:var(--text-2)">this week</span>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-sm" style="margin-top:16px" onclick="updateWeeklyStats()">Save Weekly Stats</button>
+    </div>
+  </div>`;
+}
+
+function renderProfile() {
+  const lvl = getLevel(), next = getNextLevel(), pct = getLevelProgress();
+  return `<div class="view-enter">
+    <div class="profile-hero">
+      <div class="profile-avatar">M</div>
+      <h2>Muhammad</h2>
+      <div class="subtitle">AI PMM / GTM Operator &middot; Day ${getDayCount()}</div>
+      <div style="margin-top:12px">
+        <span class="badge badge-accent">Level ${lvl.level} &middot; ${lvl.title}</span>
+      </div>
+      <div class="profile-level-bar">
+        <div class="profile-level-label">
+          <span>${state.xp.toLocaleString()} XP</span>
+          <span>${next.xp.toLocaleString()} XP to Level ${next.level}</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+      </div>
+    </div>
+
+    <div class="section-head"><h2>Achievements</h2></div>
+    <div class="achievements-grid">
+      ${ACHIEVEMENTS.map(a => {
+        const unlocked = state.achievements.includes(a.id);
+        return `<div class="achievement ${unlocked ? '' : 'locked'}">
+          <div class="ach-icon">${a.icon}</div>
+          <div class="ach-name">${a.name}</div>
+          <div class="ach-desc">${a.desc}</div>
+        </div>`;
+      }).join('')}
+    </div>
+
+    <div class="section-head" style="margin-top:24px"><h2>All-Time Stats</h2></div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="num">${state.xp.toLocaleString()}</div><div class="unit">Total XP</div></div>
+      <div class="stat-card"><div class="num">${getDayCount()}</div><div class="unit">Days Active</div></div>
+      <div class="stat-card"><div class="num">${state.streak.longest}</div><div class="unit">Best Streak</div></div>
+      <div class="stat-card"><div class="num">${state.achievements.length}</div><div class="unit">Achievements</div></div>
+    </div>
+  </div>`;
+}
+
+/* ===== ACTIONS ===== */
+function updatePages(bookId, maxPages) {
+  const input = document.getElementById('pagesInput');
+  const val = Math.min(maxPages, Math.max(0, parseInt(input.value) || 0));
+  const old = getBookProgress(bookId).pagesRead || 0;
+  setBookProgress(bookId, { pagesRead: val });
+  if (val > old) {
+    const gained = Math.floor((val - old) / 20) * 30;
+    if (gained > 0) addXP(gained, '+' + gained + ' XP for reading');
+  }
+  if (val >= maxPages) {
+    input.value = maxPages;
+  }
+  render();
+}
+
+function markBookComplete(bookId) {
+  const bp = getBookProgress(bookId);
+  const book = ALL_BOOKS.find(b => b.id === bookId);
+  setBookProgress(bookId, { pagesRead: book.pages, completed: true });
+  addXP(150, 'Book complete! +150 XP');
+  checkAchievement('first-book', true);
+  const phase = CURRICULUM.find(p => p.books.some(b => b.id === bookId));
+  if (phase && phase.books.every(b => getBookProgress(b.id).completed)) {
+    checkAchievement('phase-' + phase.phase, true);
+    addXP(300, 'Phase ' + phase.phase + ' complete! +300 XP');
+  }
+  showConfetti();
+  render();
+}
+
+function toggleExercise(bookId, exId) {
+  const bp = getBookProgress(bookId);
+  if (!bp.exercises) bp.exercises = {};
+  if (bp.exercises[exId]) return;
+  bp.exercises[exId] = true;
+  setBookProgress(bookId, bp);
+  addXP(50, '+50 XP');
+  render();
+}
+
+function updateWeeklyStats() {
+  const dw = parseInt(document.getElementById('dwInput').value) || 0;
+  const posts = parseInt(document.getElementById('postsInput').value) || 0;
+  const apps = parseInt(document.getElementById('appsInput').value) || 0;
+  state.weeklyStats = { deepWorkMins: dw * 60, posts, applications: apps };
+  saveState();
+  showXPToast(0, 'Stats saved');
+  render();
+}
+
+/* ===== HELPERS ===== */
+function formatDateRange(start, end) {
+  const s = new Date(start + 'T00:00:00');
+  const e = new Date(end + 'T00:00:00');
+  const opts = { month: 'short', day: 'numeric' };
+  return s.toLocaleDateString('en-US', opts) + ' – ' + e.toLocaleDateString('en-US', { ...opts, year: 'numeric' });
+}
+
+/* ===== RENDER ===== */
+function render() {
+  renderSidebar();
+  const main = document.getElementById('main');
+  switch (currentView) {
+    case 'home': main.innerHTML = renderHome(); break;
+    case 'journey': main.innerHTML = renderJourney(); break;
+    case 'book': main.innerHTML = renderBook(); break;
+    case 'stats': main.innerHTML = renderStats(); break;
+    case 'profile': main.innerHTML = renderProfile(); break;
+    default: main.innerHTML = renderHome();
+  }
+  window.scrollTo(0, 0);
+}
+
+/* ===== INIT ===== */
+function init() {
+  loadState();
+  updateStreak();
+  parseHash();
+  render();
+}
+window.addEventListener('hashchange', () => { parseHash(); render(); });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+init();
+</script>
