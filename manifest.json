@@ -2,7 +2,7 @@
   "name": "MOS — Marketing Operating System",
   "short_name": "MOS",
   "description": "Your personal operating system for becoming a world-class marketer.",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#FAF9F6",
   "theme_color": "#E8763A",
