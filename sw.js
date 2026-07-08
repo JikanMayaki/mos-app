@@ -1,4 +1,4 @@
-const CACHE = 'mos-v1';
+const CACHE = 'mos-v2';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', e => {
